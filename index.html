@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Abrir</title>
+  <style>
+    body {
+      background-color: black;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: white;
+      font-family: 'Arial', sans-serif;
+    }
+    .led-text {
+      font-size: 3em;
+      color: #00f;
+      text-shadow: 0 0 10px #00f, 0 0 20px #00f;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+    video {
+      display: none;
+      width: 80%;
+      max-width: 600px;
+      border: 2px solid #00f;
+    }
+  </style>
+</head>
+<body>
+  <div class="led-text" onclick="mostrarVideo()">Abrir</div>
+  <video id="miVideo" controls>
+    <source src="ssstik.io_@dolly.999__1756067600985.mp4" type="video/mp4">
+    Tu navegador no soporta el video.
+  </video>
+
+  <script>
+    function mostrarVideo() {
+      document.getElementById("miVideo").style.display = "block";
+    }
+  </script>
+</body>
+</html>
+<video id="miVideo" autoplay muted playsinline style="display:none;">
+  <source src="ssstik.io_@dolly.999__1756067600985.mp4" type="video/mp4">
+  Tu navegador no soporta el video.
+</video>
+
+<script>
+  function mostrarVideo() {
+    const video = document.getElementById("miVideo");
+    video.muted = false;         // Activar sonido
+    video.style.display = "block";
+    video.play();                // Reproducir
+  }
+</script>
+
